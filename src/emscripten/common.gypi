@@ -24,7 +24,6 @@
     'defines': [
       '__STDC_FORMAT_MACROS',
       'BUILDING_NODE_EXTENSION',
-      'NAPI_EXTERN=__attribute__((__import_module__("env")))',
       'EMNAPI_WORKER_POOL_SIZE=1'
     ],
     'include_dirs': [
