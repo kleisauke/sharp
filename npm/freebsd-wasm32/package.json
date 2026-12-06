@@ -19,20 +19,11 @@
   "publishConfig": {
     "access": "public"
   },
-  "type": "commonjs",
+  "type": "module",
   "exports": {
-    "./sharp.node": {
-      "import": "./export/sharp.node.mjs",
-      "require": "./export/sharp.node.cjs"
-    },
-    "./package": {
-      "import": "./export/package.mjs",
-      "require": "./export/package.cjs"
-    },
-    "./versions": {
-      "import": "./export/versions.mjs",
-      "require": "./export/versions.cjs"
-    }
+    "./sharp.node": "./export/sharp.node.js",
+    "./package": "./export/package.js",
+    "./versions": "./export/versions.js"
   },
   "dependencies": {
     "@img/sharp-wasm32": "0.35.6"

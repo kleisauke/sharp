@@ -193,6 +193,7 @@
             }
           }],
           ['OS == "emscripten"', {
+            'product_name': 'sharp-wasm32',
             'product_extension': 'node.js',
             'cflags_cc': [
               '-fwasm-exceptions'
@@ -200,12 +201,11 @@
             'link_settings': {
               'ldflags': [
                 '-fwasm-exceptions',
-                '--pre-js=<!(node -p "require.resolve(\'./emscripten/pre.js\')")',
                 '-Oz',
                 '-sALLOW_MEMORY_GROWTH',
                 '-sENVIRONMENT=node',
                 '-sNODERAWFS',
-                '-sWASM_ASYNC_COMPILATION=0'
+                '-sEXPORT_ES6'
               ],
               'libraries': [
                 '<!@(PKG_CONFIG_PATH="<!(node -p "require(\'@img/sharp-libvips-dev-wasm32/lib\')")/pkgconfig" pkg-config --static --libs vips-cpp)'
@@ -284,6 +284,22 @@
           'destination': 'build/Release',
           'files': [
             '<(sharp_libvips_lib_dir)/libvips-42.dll'
+          ]
+        }]
+      }]
+    ]
+  }, {
+    'target_name': 'copy-wasm-wrapper',
+    'type': 'none',
+    'dependencies': [
+      'sharp-<(platform_and_arch)-<(sharp_version)'
+    ],
+    'conditions': [
+      ['OS == "emscripten"', {
+        'copies': [{
+          'destination': 'build/Release',
+          'files': [
+            'emscripten/sharp-wasm32-wrapper.node.js'
           ]
         }]
       }]
