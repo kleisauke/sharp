@@ -38,11 +38,8 @@ npm install sharp
 ```
 
 ```javascript
-// ESM
+// ESM-only
 import sharp from 'sharp';
-
-// CJS
-const sharp = require('sharp').default;
 ```
 
 ```javascript

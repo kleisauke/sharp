@@ -102,7 +102,7 @@
     "lint-js": "biome lint",
     "lint-publish": "publint --strict",
     "lint-spell": "cspell --config ./test/spell/cspell.jsonc --no-progress .",
-    "lint-types": "tsd --files ./test/types/sharp.test-d.{cts,mts}",
+    "lint-types": "tsd --files ./test/types/sharp.test-d.ts",
     "test-leak": "./test/leak/leak.sh",
     "test-unit": "node --experimental-test-coverage test/unit.js",
     "package-from-local-build": "node npm/from-local-build.js",
